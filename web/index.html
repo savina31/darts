@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduBright Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #2f7df6;
+      --primary-dark: #1f5ecc;
+      --accent: #f4b400;
+      --bg: #f5f7fb;
+      --text: #1a2540;
+      --muted: #667296;
+      --surface: #ffffff;
+      --radius: 16px;
+      --shadow: 0 20px 50px rgba(47, 125, 246, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background-color: var(--bg);
+      line-height: 1.6;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(245, 247, 251, 0.8);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 22px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0.04em;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover,
+    nav a:focus {
+      color: var(--primary);
+    }
+
+    .hero {
+      padding: 110px 32px 90px;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      align-items: center;
+      gap: 48px;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(47, 125, 246, 0.12);
+      color: var(--primary-dark);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .hero h1 {
+      margin-top: 22px;
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      line-height: 1.15;
+    }
+
+    .hero p {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 520px;
+    }
+
+    .cta-group {
+      margin-top: 34px;
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border-radius: 999px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary {
+      color: #fff;
+      background: var(--primary);
+      box-shadow: var(--shadow);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      color: var(--primary);
+      background: rgba(47, 125, 246, 0.08);
+    }
+
+    .stats {
+      margin-top: 52px;
+      display: flex;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+
+    .stat {
+      min-width: 150px;
+    }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .hero-visual {
+      position: relative;
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 38px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-visual img {
+      width: 100%;
+      border-radius: 12px;
+    }
+
+    .hero-visual .badge {
+      position: absolute;
+      top: -18px;
+      right: 32px;
+      padding: 12px 18px;
+      border-radius: 16px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      box-shadow: 0 15px 35px rgba(244, 180, 0, 0.25);
+    }
+
+    .section {
+      padding: 90px 32px;
+    }
+
+    .section-title {
+      max-width: 720px;
+      margin: 0 auto 56px;
+      text-align: center;
+    }
+
+    .section-title h2 {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      margin-bottom: 12px;
+    }
+
+    .section-title p {
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .features {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 28px;
+    }
+
+    .feature-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: rgba(47, 125, 246, 0.12);
+      display: grid;
+      place-items: center;
+      margin-bottom: 18px;
+      font-size: 1.4rem;
+      color: var(--primary);
+    }
+
+    .courses {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .course-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .course-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .course-content {
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .course-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .mentor {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .mentor img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .testimonials {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+    }
+
+    .testimonial-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: var(--shadow);
+    }
+
+    .testimonial-card p {
+      color: var(--muted);
+      margin-bottom: 20px;
+      font-style: italic;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .testimonial-author img {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .cta {
+      max-width: 1080px;
+      margin: 0 auto;
+      background: linear-gradient(140deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      border-radius: clamp(18px, 2vw, 34px);
+      padding: clamp(48px, 8vw, 72px);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 40px;
+      align-items: center;
+      box-shadow: 0 30px 60px rgba(47, 125, 246, 0.35);
+    }
+
+    .cta h3 {
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      margin-bottom: 12px;
+    }
+
+    .cta p {
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .cta .btn {
+      background: #fff;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    footer {
+      margin-top: 90px;
+      padding: 42px 32px;
+      background: #0f172a;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 32px;
+    }
+
+    .footer-brand {
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.3rem;
+      margin-bottom: 12px;
+    }
+
+    .footer-links a {
+      display: block;
+      color: rgba(255, 255, 255, 0.72);
+      text-decoration: none;
+      margin-bottom: 12px;
+      transition: color 0.2s ease;
+    }
+
+    .footer-links a:hover {
+      color: #fff;
+    }
+
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 40px auto 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      nav ul {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 80px;
+      }
+
+      .stats {
+        gap: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="logo">EduBright</div>
+      <nav>
+        <ul>
+          <li><a href="#tentang">Tentang</a></li>
+          <li><a href="#program">Program</a></li>
+          <li><a href="#mentor">Mentor</a></li>
+          <li><a href="#testimoni">Testimoni</a></li>
+          <li><a href="#kontak">Kontak</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn-secondary" href="#program">Masuk Kelas</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="hero-tag">Belajar Cerdas, Masa Depan Cerah</span>
+        <h1>Transformasi Pendidikan Digital untuk Generasi Masa Kini</h1>
+        <p>
+          EduBright Academy menghadirkan kurikulum berbasis kompetensi dengan dukungan mentor ahli, pelajaran interaktif, dan komunitas pembelajar yang peduli. Temukan potensi terbaikmu di sini.
+        </p>
+        <div class="cta-group">
+          <a class="btn btn-primary" href="#program">Jelajahi Program</a>
+          <a class="btn btn-secondary" href="#tentang">Lihat Kurikulum</a>
+        </div>
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-value">12K+</div>
+            <div class="stat-label">Siswa aktif</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value">350</div>
+            <div class="stat-label">Mentor profesional</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value">96%</div>
+            <div class="stat-label">Tingkat kepuasan</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="badge">Program Baru 2024</div>
+        <img src="https://images.unsplash.com/photo-1584697964154-94d3d8f3e69b?auto=format&fit=crop&w=900&q=80" alt="Siswa belajar daring" />
+      </div>
+    </section>
+
+    <section id="tentang" class="section">
+      <div class="section-title">
+        <h2>Mengapa Memilih EduBright?</h2>
+        <p>
+          Kami memadukan teknologi, pendekatan personal, dan data pembelajaran untuk memastikan setiap siswa mendapatkan pengalaman belajar yang relevan dan menyenangkan.
+        </p>
+      </div>
+      <div class="features">
+        <article class="feature-card">
+          <div class="feature-icon">🎯</div>
+          <h3>Kurikulum Adaptif</h3>
+          <p>
+            Materi pelajaran dirancang mengikuti standar industri dan terus diperbarui berdasarkan kebutuhan pasar, memastikan siswa siap menghadapi tantangan nyata.
+          </p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">🤝</div>
+          <h3>Mentor Berpengalaman</h3>
+          <p>
+            Belajar langsung dari para profesional yang telah sukses di bidangnya, lengkap dengan sesi coaching dan feedback yang membangun.
+          </p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">💡</div>
+          <h3>Metode Interaktif</h3>
+          <p>
+            Ragam format pembelajaran mulai dari live class, proyek kolaboratif, hingga studi kasus yang dipersonalisasi untuk mempercepat pemahaman.
+          </p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">🌐</div>
+          <h3>Komunitas Global</h3>
+          <p>
+            Terhubung dengan ribuan pembelajar dari seluruh Indonesia dan dunia untuk berkolaborasi, berdiskusi, dan saling menginspirasi.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="program" class="section" style="background: linear-gradient(180deg, rgba(47, 125, 246, 0.08), rgba(47, 125, 246, 0));">
+      <div class="section-title">
+        <h2>Program Favorit Kami</h2>
+        <p>
+          Rancang jalur belajar sesuai tujuanmu. Pilih program dari tingkat pemula hingga profesional dan ikuti roadmap yang terstruktur.
+        </p>
+      </div>
+      <div class="courses">
+        <article class="course-card">
+          <img src="https://images.unsplash.com/photo-1526378716734-6c2d7d46f1aa?auto=format&fit=crop&w=900&q=80" alt="Kelas teknologi" />
+          <div class="course-content">
+            <h3>Teknologi & Coding</h3>
+            <p>
+              Belajar pengembangan web, data science, dan kecerdasan buatan dengan proyek nyata dan bimbingan mentor.
+            </p>
+            <div class="course-meta">
+              <span>48 sesi</span>
+              <span>Level: Intermediate</span>
+            </div>
+            <div class="mentor">
+              <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Mentor Teknologi" />
+              <div>
+                <strong>Adit Pradipta</strong>
+                <div style="color: var(--muted); font-size: 0.9rem;">Lead Software Engineer</div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="course-card">
+          <img src="https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?auto=format&fit=crop&w=900&q=80" alt="Kelas bisnis" />
+          <div class="course-content">
+            <h3>Bisnis & Leadership</h3>
+            <p>
+              Kembangkan kemampuan manajerial, strategi bisnis, dan kepemimpinan adaptif melalui simulasi dan mentor eksekutif.
+            </p>
+            <div class="course-meta">
+              <span>36 sesi</span>
+              <span>Level: Advance</span>
+            </div>
+            <div class="mentor">
+              <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Mentor Bisnis" />
+              <div>
+                <strong>Nia Arlina</strong>
+                <div style="color: var(--muted); font-size: 0.9rem;">Business Strategist</div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="course-card">
+          <img src="https://images.unsplash.com/photo-1507537297725-24a1c029d3ca?auto=format&fit=crop&w=900&q=80" alt="Kelas kreativitas" />
+          <div class="course-content">
+            <h3>Kreativitas & Desain</h3>
+            <p>
+              Asah kemampuan visual, UI/UX, dan storytelling dengan tugas proyek dan review mendalam setiap pekan.
+            </p>
+            <div class="course-meta">
+              <span>40 sesi</span>
+              <span>Level: Beginner</span>
+            </div>
+            <div class="mentor">
+              <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Mentor Desain" />
+              <div>
+                <strong>Raisa Maharani</strong>
+                <div style="color: var(--muted); font-size: 0.9rem;">Product Designer</div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="mentor" class="section">
+      <div class="section-title">
+        <h2>Mentor Unggulan</h2>
+        <p>
+          Setiap mentor tidak hanya mengajar, tetapi juga membimbing perjalanan karier siswa dengan pendekatan personal dan pemantauan berkelanjutan.
+        </p>
+      </div>
+      <div class="features">
+        <article class="feature-card">
+          <div class="mentor">
+            <img src="https://randomuser.me/api/portraits/men/52.jpg" alt="Mentor Data" />
+            <div>
+              <h3>Dr. Reza Mahendra</h3>
+              <div style="color: var(--muted);">Head of Data Science, XLab</div>
+            </div>
+          </div>
+          <p style="margin-top: 16px; color: var(--muted);">
+            12 tahun pengalaman di bidang analitika data, machine learning, dan riset AI dengan portofolio internasional.
+          </p>
+        </article>
+        <article class="feature-card">
+          <div class="mentor">
+            <img src="https://randomuser.me/api/portraits/women/31.jpg" alt="Mentor Kreatif" />
+            <div>
+              <h3>Siti Larasati</h3>
+              <div style="color: var(--muted);">Creative Director, Bright Studio</div>
+            </div>
+          </div>
+          <p style="margin-top: 16px; color: var(--muted);">
+            Berpengalaman dalam desain pengalaman pengguna untuk brand global dan mentoring lebih dari 500 siswa kreatif.
+          </p>
+        </article>
+        <article class="feature-card">
+          <div class="mentor">
+            <img src="https://randomuser.me/api/portraits/men/23.jpg" alt="Mentor Bisnis" />
+            <div>
+              <h3>Arman Putra</h3>
+              <div style="color: var(--muted);">Founder & CEO, GrowUp</div>
+            </div>
+          </div>
+          <p style="margin-top: 16px; color: var(--muted);">
+            Serial entrepreneur dengan pengalaman membesarkan startup teknologi dan jaringan investor regional.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="testimoni" class="section" style="background: #fff;">
+      <div class="section-title">
+        <h2>Suara Alumni</h2>
+        <p>
+          Testimoni nyata dari para alumni yang berhasil meniti karier impian setelah mengikuti program EduBright Academy.
+        </p>
+      </div>
+      <div class="testimonials">
+        <article class="testimonial-card">
+          <p>
+            “Materi dan mentor di EduBright luar biasa. Dalam 6 bulan saya berhasil pindah jalur karier menjadi data analyst di perusahaan teknologi ternama.”
+          </p>
+          <div class="testimonial-author">
+            <img src="https://randomuser.me/api/portraits/women/21.jpg" alt="Alumni 1" />
+            <div>
+              <strong>Rani Wijaya</strong>
+              <div style="color: var(--muted); font-size: 0.9rem;">Data Analyst, FinTech ID</div>
+            </div>
+          </div>
+        </article>
+        <article class="testimonial-card">
+          <p>
+            “Pendampingan mentor sangat personal dan membantu saya membangun portofolio desain yang profesional. Kini saya bekerja di studio kreatif Eropa.”
+          </p>
+          <div class="testimonial-author">
+            <img src="https://randomuser.me/api/portraits/men/14.jpg" alt="Alumni 2" />
+            <div>
+              <strong>Yoga Prasetyo</strong>
+              <div style="color: var(--muted); font-size: 0.9rem;">UI/UX Designer, Berlin Studio</div>
+            </div>
+          </div>
+        </article>
+        <article class="testimonial-card">
+          <p>
+            “Komunitas EduBright memberikan dukungan penuh, bahkan setelah lulus. Saya memiliki network yang kuat untuk terus berkembang.”
+          </p>
+          <div class="testimonial-author">
+            <img src="https://randomuser.me/api/portraits/women/55.jpg" alt="Alumni 3" />
+            <div>
+              <strong>Natalia Gunawan</strong>
+              <div style="color: var(--muted); font-size: 0.9rem;">Product Manager, GigaApp</div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="kontak">
+      <div class="cta">
+        <div>
+          <h3>Siap Tingkatkan Skill?</h3>
+          <p>Bergabunglah dengan ribuan pembelajar lainnya. Dapatkan akses uji coba gratis selama 14 hari, lengkap dengan kelas live dan materi interaktif.</p>
+        </div>
+        <a class="btn" href="mailto:halo@edubright.id">Daftar Sekarang</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <div>
+        <div class="footer-brand">EduBright Academy</div>
+        <p>
+          Mitra pendidikan digital terpercaya untuk menyiapkan talenta unggul masa depan melalui pengalaman belajar yang relevan dan berdampak.
+        </p>
+      </div>
+      <div class="footer-links">
+        <strong>Perusahaan</strong>
+        <a href="#tentang">Tentang</a>
+        <a href="#program">Program</a>
+        <a href="#mentor">Mentor</a>
+        <a href="#kontak">Karier</a>
+      </div>
+      <div class="footer-links">
+        <strong>Layanan</strong>
+        <a href="#program">Kelas Online</a>
+        <a href="#program">Bootcamp Intensif</a>
+        <a href="#program">Konsultasi Karier</a>
+        <a href="#program">Kemitraan Kampus</a>
+      </div>
+      <div>
+        <strong>Newsletter</strong>
+        <p style="margin: 12px 0;">
+          Dapatkan tips belajar dan update program terbaru langsung di email kamu.
+        </p>
+        <form style="display: flex; gap: 10px;">
+          <input type="email" placeholder="Email kamu" required style="flex: 1; padding: 12px 16px; border-radius: 999px; border: none;" />
+          <button type="submit" class="btn btn-primary" style="border: none;">Kirim</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024 EduBright Academy. Semua hak dilindungi.</span>
+      <span>Syarat & Ketentuan · Kebijakan Privasi</span>
+    </div>
+  </footer>
+</body>
+</html>
